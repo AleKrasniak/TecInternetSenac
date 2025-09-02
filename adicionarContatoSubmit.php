@@ -18,9 +18,3 @@ $contato = new Contatos();
 
 ?>
 
-<!-- $this->email = $email;
-$this->endereco = $endereco;
-$this->rede_social = $rede_social;
-$this->telefone = $telefone;
-$this->nome = $nome;
-$this->dtNasc = $dtNasc; -->

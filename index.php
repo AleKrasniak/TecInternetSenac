@@ -1,7 +1,13 @@
-<?php include 'inc/header.inc.php'; 
+<?php 
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+include 'inc/header.inc.php';
 include 'classes/contatos.class.php';
+include 'classes/funcoes.class.php';
 
 $contato = new Contatos();
+$fn = new funcoes();
 ?>
 
 <h1>Agenda Senac 2025</h1>
@@ -17,42 +23,32 @@ $contato = new Contatos();
             <th>Telefone</th>
             <th>Nome</th>
             <th>Data de Nascimento</th>
+            <th>Foto</th>
+            <th>Ativo</th>
+            <th>Ações</th>
         </tr>
     </thead>
-<?php
-$lista = $contato->listar();
-foreach($lista as $item):
-?>
     <tbody>
-        <tr>
-            <td><?php echo $item['id'];?></td>
-            <td><?php echo $item['email'];?></td>
-            <td><?php echo $item['endereco'];?></td>
-            <td><?php echo $item['rede_social'];?></td>
-            <td><?php echo $item['telefone'];?></td>
-            <td><?php echo $item['nome'];?></td>
-            <td><?php echo $item['dtNasc'];?></td>
-            <td>
-                <a href="editar.Contato.php">Editar</a>
-                <a href="#">| Excluir</a>
-            </td>
-        </tr>
+        <?php
+        $lista = $contato->listar();
+        foreach($lista as $item): ?>
+            <tr>
+                <td><?php echo $item['id']; ?></td>
+                <td><?php echo $item['email']; ?></td>
+                <td><?php echo $item['endereco']; ?></td>
+                <td><?php echo $item['rede_social']; ?></td>
+                <td><?php echo $item['telefone']; ?></td>
+                <td><?php echo $item['nome']; ?></td>
+                <td><?php echo $fn->dtNasc($item['dtNasc'], 2); ?></td>
+                <td><?php echo $item['foto']; ?></td>
+                <td><?php echo $item['ativo']; ?></td>
+                <td>
+                    <a href="editar.Contato.php?id=<?php echo $item['id']; ?>">Editar</a>
+                    <a href="excluirContato.php?id=<?php echo $item['id']; ?>"onclick="return confirm('Você tem certeza que deseja excluir??')">Excluir</a>
+                </td>
+            </tr>
+        <?php endforeach; ?>
     </tbody>
-    <?php
-    endforeach;
-    ?>
 </table>
 
-<!-- class Contatos {
-        private $id;
-        private $email;
-        private $endereco;
-        private $rede_social;
-        private $telefone;
-        private $nome;
-        private $dtNasc; -->
-
-
 <?php include 'inc/footer.inc.php'; ?>
-
-    
